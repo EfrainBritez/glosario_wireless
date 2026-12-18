@@ -1,3 +1,4 @@
+# --- Flutter / Dart ---
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
@@ -5,9 +6,49 @@
 .pub-cache/
 .pub/
 build/
-*.iml
-.idea/
-.vscode/
-local.properties
+coverage/
+pubspec.lock
+.metadata
+*.g.dart
+*.freezed.dart
+
+# --- Android ---
+**/android/.gradle/
+**/android/captures/
+**/android/local.properties
+**/android/gradlew
+**/android/gradlew.bat
+**/android/gradle/wrapper/gradle-wrapper.jar
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/.kotlin/
+.gradle/
+
+# Claves de firma (nunca subir)
 *.jks
+*.keystore
 key.properties
+
+# --- iOS / macOS ---
+**/ios/**/DerivedData/
+**/ios/Pods/
+**/ios/.symlinks/
+**/macos/Pods/
+**/Flutter/ephemeral/
+**/xcuserdata/
+
+# --- Windows / Linux ---
+**/windows/flutter/ephemeral/
+**/linux/flutter/ephemeral/
+
+# --- Web ---
+**/web/.dart_tool/
+
+# --- Editores y sistema ---
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
