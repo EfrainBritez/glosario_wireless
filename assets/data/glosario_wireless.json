@@ -1,0 +1,952 @@
+[
+  {
+    "Siglas": "FEC",
+    "Nombre completo": "Corrección de errores hacia adelante",
+    "Descripcion corta": "Códigos que permiten al receptor corregir errores sin pedir retransmisión.",
+    "Ejemplo o formula": "Enviar cada bit 3 veces y votar por mayoría para corregir un bit dañado.",
+    "Abbreviation": "FEC",
+    "Full name": "Forward Error Correction",
+    "Brief description": "Codes that let the receiver correct errors without asking for retransmission.",
+    "Example or formula": "Send each bit 3 times and take a majority vote to fix one damaged bit."
+  },
+  {
+    "Siglas": "ARQ",
+    "Nombre completo": "Solicitud de repetición automática",
+    "Descripcion corta": "Se descarta el bloque con error y el emisor lo retransmite.",
+    "Ejemplo o formula": "El receptor detecta un error, descarta el bloque y el emisor lo reenvía.",
+    "Abbreviation": "ARQ",
+    "Full name": "Automatic Repeat Request",
+    "Brief description": "The block with an error is discarded and the sender retransmits it.",
+    "Example or formula": "The receiver detects an error, discards the block and the sender resends it."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Bit de paridad",
+    "Descripcion corta": "Bit extra que hace par (o impar) la cantidad de unos del bloque.",
+    "Ejemplo o formula": "1110001 → 11100010 (paridad par) y 11100011 (paridad impar).",
+    "Abbreviation": "-",
+    "Full name": "Parity bit",
+    "Brief description": "Extra bit that makes the number of 1s in the block even (or odd).",
+    "Example or formula": "1110001 → 11100010 (even parity) and 11100011 (odd parity)."
+  },
+  {
+    "Siglas": "CRC",
+    "Nombre completo": "Verificación de redundancia cíclica",
+    "Descripcion corta": "Detección de errores dividiendo en módulo 2 entre un divisor P.",
+    "Ejemplo o formula": "D = 10011010 y P = 1101 → R = 101 y T = 10011010101.",
+    "Abbreviation": "CRC",
+    "Full name": "Cyclic Redundancy Check",
+    "Brief description": "Error detection by modulo 2 division by a divisor P.",
+    "Example or formula": "D = 10011010 and P = 1101 → R = 101 and T = 10011010101."
+  },
+  {
+    "Siglas": "FCS",
+    "Nombre completo": "Secuencia de verificación de trama",
+    "Descripcion corta": "Los n−k bits de control (R) que se agregan a los datos.",
+    "Ejemplo o formula": "Con n−k = 3, el FCS tiene 3 bits (por ejemplo 101).",
+    "Abbreviation": "FCS",
+    "Full name": "Frame Check Sequence",
+    "Brief description": "The n−k check bits (R) appended to the data.",
+    "Example or formula": "With n−k = 3, the FCS has 3 bits (for example 101)."
+  },
+  {
+    "Siglas": "XOR",
+    "Nombre completo": "O exclusivo",
+    "Descripcion corta": "Operación bit a bit: 1 si los bits son distintos, 0 si son iguales.",
+    "Ejemplo o formula": "1⊕1 = 0, 1⊕0 = 1, 0⊕0 = 0.",
+    "Abbreviation": "XOR",
+    "Full name": "Exclusive OR",
+    "Brief description": "Bitwise operation: 1 if the bits differ, 0 if they are equal.",
+    "Example or formula": "1⊕1 = 0, 1⊕0 = 1, 0⊕0 = 0."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Aritmética módulo 2",
+    "Descripcion corta": "Sumar y restar equivale a XOR, sin acarreos.",
+    "Ejemplo o formula": "1011 ⊕ 1101 = 0110 (sin acarreos).",
+    "Abbreviation": "-",
+    "Full name": "Modulo 2 arithmetic",
+    "Brief description": "Addition and subtraction are XOR, with no carries.",
+    "Example or formula": "1011 ⊕ 1101 = 0110 (no carries)."
+  },
+  {
+    "Siglas": "D",
+    "Nombre completo": "Bloque de datos",
+    "Descripcion corta": "Los k bits de datos que se quieren enviar.",
+    "Ejemplo o formula": "D = 10011010 (k = 8 bits).",
+    "Abbreviation": "D",
+    "Full name": "Data block",
+    "Brief description": "The k data bits to be sent.",
+    "Example or formula": "D = 10011010 (k = 8 bits)."
+  },
+  {
+    "Siglas": "T",
+    "Nombre completo": "Trama transmitida",
+    "Descripcion corta": "Trama de n bits: D seguido de R.",
+    "Ejemplo o formula": "T = 2^(n−k)·D + R = 10011010101.",
+    "Abbreviation": "T",
+    "Full name": "Transmitted frame",
+    "Brief description": "The n-bit frame: D followed by R.",
+    "Example or formula": "T = 2^(n−k)·D + R = 10011010101."
+  },
+  {
+    "Siglas": "R",
+    "Nombre completo": "Residuo",
+    "Descripcion corta": "Residuo de dividir D con n−k ceros agregados entre P; es el FCS.",
+    "Ejemplo o formula": "R = resto de (2^(n−k)·D) / P; en el ejemplo, R = 101.",
+    "Abbreviation": "R",
+    "Full name": "Remainder",
+    "Brief description": "Remainder of dividing D with n−k zeros appended by P; it is the FCS.",
+    "Example or formula": "R = remainder of (2^(n−k)·D) / P; in the example, R = 101."
+  },
+  {
+    "Siglas": "P",
+    "Nombre completo": "Divisor (patrón)",
+    "Descripcion corta": "Patrón de n−k+1 bits por el que se divide.",
+    "Ejemplo o formula": "P = 1101 (X³ + X² + 1): n−k+1 = 4 bits.",
+    "Abbreviation": "P",
+    "Full name": "Divisor (pattern)",
+    "Brief description": "The n−k+1 bit pattern used as divisor.",
+    "Example or formula": "P = 1101 (X³ + X² + 1): n−k+1 = 4 bits."
+  },
+  {
+    "Siglas": "E(X)",
+    "Nombre completo": "Polinomio de error",
+    "Descripcion corta": "Marca con 1 los bits invertidos; el error pasa sin detectarse si es múltiplo de P(X).",
+    "Ejemplo o formula": "E = 00000101000 no es múltiplo de P → el error se detecta (residuo 0110).",
+    "Abbreviation": "E(X)",
+    "Full name": "Error polynomial",
+    "Brief description": "Marks flipped bits with 1; the error goes undetected if it is a multiple of P(X).",
+    "Example or formula": "E = 00000101000 is not a multiple of P → the error is detected (remainder 0110)."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Ráfaga de errores",
+    "Descripcion corta": "Secuencia de bits erróneos consecutivos.",
+    "Ejemplo o formula": "E = 00111000 es una ráfaga de 3 bits.",
+    "Abbreviation": "-",
+    "Full name": "Burst error",
+    "Brief description": "Sequence of consecutive erroneous bits.",
+    "Example or formula": "E = 00111000 is a burst of 3 bits."
+  },
+  {
+    "Siglas": "CRC-12, CRC-16, CRC-CCITT, CRC-32",
+    "Nombre completo": "Polinomios estándar de CRC",
+    "Descripcion corta": "Cuatro divisores muy usados, de grado 12, 16, 16 y 32.",
+    "Ejemplo o formula": "CRC-16 = X^16 + X^15 + X^2 + 1; CRC-CCITT = X^16 + X^12 + X^5 + 1.",
+    "Abbreviation": "CRC-12, CRC-16, CRC-CCITT, CRC-32",
+    "Full name": "Standard CRC polynomials",
+    "Brief description": "Four widely used divisors, of degree 12, 16, 16 and 32.",
+    "Example or formula": "CRC-16 = X^16 + X^15 + X^2 + 1; CRC-CCITT = X^16 + X^12 + X^5 + 1."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Checksum de Internet",
+    "Descripcion corta": "Complemento de la suma en complemento a uno de palabras de 16 bits; método débil.",
+    "Ejemplo o formula": "1110011001100110 + 1101010101010101 → suma 1011101110111100 → checksum 0100010001000011.",
+    "Abbreviation": "-",
+    "Full name": "Internet checksum",
+    "Brief description": "Complement of the one's complement sum of 16-bit words; a weak method.",
+    "Example or formula": "1110011001100110 + 1101010101010101 → sum 1011101110111100 → checksum 0100010001000011."
+  },
+  {
+    "Siglas": "UDP",
+    "Nombre completo": "Protocolo de datagramas de usuario",
+    "Descripcion corta": "Protocolo de transporte que usa el checksum de Internet.",
+    "Ejemplo o formula": "El encabezado UDP incluye un campo checksum calculado sobre el segmento.",
+    "Abbreviation": "UDP",
+    "Full name": "User Datagram Protocol",
+    "Brief description": "Transport protocol that uses the Internet checksum.",
+    "Example or formula": "The UDP header includes a checksum field computed over the segment."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Acarreo circular (wraparound)",
+    "Descripcion corta": "El acarreo del bit más alto se vuelve a sumar al resultado.",
+    "Ejemplo o formula": "11011101110111011 → 1011101110111011 + 1 = 1011101110111100.",
+    "Abbreviation": "-",
+    "Full name": "Wraparound",
+    "Brief description": "The carry out of the most significant bit is added back to the result.",
+    "Example or formula": "11011101110111011 → 1011101110111011 + 1 = 1011101110111100."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Complemento a uno",
+    "Descripcion corta": "Cambiar cada 0 por 1 y cada 1 por 0.",
+    "Ejemplo o formula": "1011 → 0100.",
+    "Abbreviation": "-",
+    "Full name": "One's complement",
+    "Brief description": "Flipping every bit: 0 becomes 1 and 1 becomes 0.",
+    "Example or formula": "1011 → 0100."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Confidencialidad",
+    "Descripcion corta": "Solo el emisor y el receptor entienden el mensaje.",
+    "Ejemplo o formula": "Alice cifra m con K_A(m): solo Bob puede leerlo.",
+    "Abbreviation": "-",
+    "Full name": "Confidentiality",
+    "Brief description": "Only the sender and the intended receiver understand the message.",
+    "Example or formula": "Alice encrypts m as K_A(m): only Bob can read it."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Autenticación",
+    "Descripcion corta": "Confirmar la identidad de quien está al otro lado.",
+    "Ejemplo o formula": "Bob manda un nonce R y Alice lo devuelve cifrado: prueba que es ella (ap4.0).",
+    "Abbreviation": "-",
+    "Full name": "Authentication",
+    "Brief description": "Confirming the identity of the party on the other side.",
+    "Example or formula": "Bob sends a nonce R and Alice returns it encrypted: proves it is her (ap4.0)."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Integridad del mensaje",
+    "Descripcion corta": "Garantizar que el mensaje no se alteró sin que se detecte.",
+    "Ejemplo o formula": "Bob manda m y H(m) firmado; si Trudy cambia m, H(m) ya no coincide.",
+    "Abbreviation": "-",
+    "Full name": "Message integrity",
+    "Brief description": "Ensuring the message was not altered without detection.",
+    "Example or formula": "Bob sends m and a signed H(m); if Trudy changes m, H(m) no longer matches."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Acceso y disponibilidad",
+    "Descripcion corta": "Los servicios deben estar accesibles para los usuarios.",
+    "Ejemplo o formula": "Un ataque que satura un servidor y lo deja inaccesible.",
+    "Abbreviation": "-",
+    "Full name": "Access and availability",
+    "Brief description": "Services must be accessible and available to users.",
+    "Example or formula": "An attack that overloads a server and makes it unreachable."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Alice, Bob y Trudy",
+    "Descripcion corta": "Alice y Bob se comunican; Trudy es la intrusa que intercepta.",
+    "Ejemplo o formula": "Trudy intercepta, borra o agrega mensajes entre Alice y Bob.",
+    "Abbreviation": "-",
+    "Full name": "Alice, Bob and Trudy",
+    "Brief description": "Alice and Bob communicate; Trudy is the intruder who intercepts.",
+    "Example or formula": "Trudy intercepts, deletes or adds messages between Alice and Bob."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Texto plano",
+    "Descripcion corta": "El mensaje original sin cifrar (m).",
+    "Ejemplo o formula": "m = hello.",
+    "Abbreviation": "-",
+    "Full name": "Plaintext",
+    "Brief description": "The original unencrypted message (m).",
+    "Example or formula": "m = hello."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Texto cifrado",
+    "Descripcion corta": "El mensaje después de cifrarlo con una clave.",
+    "Ejemplo o formula": "Con la tabla de las diapositivas, bad → nmv.",
+    "Abbreviation": "-",
+    "Full name": "Ciphertext",
+    "Brief description": "The message after encryption with a key.",
+    "Example or formula": "With the slides' table, bad → nmv."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Ataque de solo texto cifrado",
+    "Descripcion corta": "Trudy solo tiene el texto cifrado: fuerza bruta o análisis estadístico.",
+    "Ejemplo o formula": "Contar qué letra aparece más en el texto cifrado y compararla con el idioma.",
+    "Abbreviation": "-",
+    "Full name": "Ciphertext-only attack",
+    "Brief description": "Trudy has only the ciphertext: brute force or statistical analysis.",
+    "Example or formula": "Count which letter appears most in the ciphertext and compare it with the language."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Ataque de texto plano conocido",
+    "Descripcion corta": "Trudy conoce un texto plano y su versión cifrada.",
+    "Ejemplo o formula": "Trudy sabe que alice → mgsbc y deduce los pares a, l, i, c, e.",
+    "Abbreviation": "-",
+    "Full name": "Known-plaintext attack",
+    "Brief description": "Trudy knows a plaintext and its corresponding ciphertext.",
+    "Example or formula": "Trudy knows alice → mgsbc and deduces the pairs a, l, i, c, e."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Ataque de texto plano elegido",
+    "Descripcion corta": "Trudy obtiene el cifrado de un texto que ella escoge.",
+    "Ejemplo o formula": "Trudy logra que Alice cifre el alfabeto completo y obtiene toda la tabla.",
+    "Abbreviation": "-",
+    "Full name": "Chosen-plaintext attack",
+    "Brief description": "Trudy gets the ciphertext of a plaintext she chooses.",
+    "Example or formula": "Trudy gets Alice to encrypt the whole alphabet and obtains the entire table."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Fuerza bruta",
+    "Descripcion corta": "Probar todas las claves posibles.",
+    "Ejemplo o formula": "DES: probar hasta 2^56 claves.",
+    "Abbreviation": "-",
+    "Full name": "Brute force",
+    "Brief description": "Trying every possible key.",
+    "Example or formula": "DES: trying up to 2^56 keys."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Análisis estadístico",
+    "Descripcion corta": "Usar frecuencias de letras u otros patrones para romper un cifrado.",
+    "Ejemplo o formula": "En inglés la letra más frecuente suele ser e.",
+    "Abbreviation": "-",
+    "Full name": "Statistical analysis",
+    "Brief description": "Using letter frequencies or other patterns to break a cipher.",
+    "Example or formula": "In English the most frequent letter is usually e."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Cifrado de sustitución monoalfabético",
+    "Descripcion corta": "Cada letra se cambia siempre por la misma letra según una tabla.",
+    "Ejemplo o formula": "abc… → mnb…; dog → vkz.",
+    "Abbreviation": "-",
+    "Full name": "Monoalphabetic substitution cipher",
+    "Brief description": "Each letter is always replaced by the same letter according to a table.",
+    "Example or formula": "abc… → mnb…; dog → vkz."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Cifrado cíclico (patrón cíclico)",
+    "Descripcion corta": "Se alternan varias tablas (C1, C2...) en un patrón que se repite.",
+    "Ejemplo o formula": "C1 = +1, C2 = +3 con patrón C1, C2, C2, C1, C2: hello → ihomr.",
+    "Abbreviation": "-",
+    "Full name": "Cyclic substitution (cycling pattern)",
+    "Brief description": "Several tables (C1, C2...) are used in a repeating pattern.",
+    "Example or formula": "C1 = +1, C2 = +3 with pattern C1, C2, C2, C1, C2: hello → ihomr."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Cifrado por bloques",
+    "Descripcion corta": "Bloques de k bits con mapeo uno a uno: 2^k patrones y (2^k)! mapeos.",
+    "Ejemplo o formula": "k = 3 → 2^3 = 8 patrones y 8! = 40.320 mapeos.",
+    "Abbreviation": "-",
+    "Full name": "Block cipher",
+    "Brief description": "k-bit blocks with a one-to-one mapping: 2^k patterns and (2^k)! mappings.",
+    "Example or formula": "k = 3 → 2^3 = 8 patterns and 8! = 40,320 mappings."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Criptografía de clave simétrica",
+    "Descripcion corta": "Emisor y receptor comparten la misma clave secreta.",
+    "Ejemplo o formula": "K_S(m) cifra y K_S(K_S(m)) = m descifra; por ejemplo DES o AES.",
+    "Abbreviation": "-",
+    "Full name": "Symmetric key cryptography",
+    "Brief description": "Sender and receiver share the same secret key.",
+    "Example or formula": "K_S(m) encrypts and K_S(K_S(m)) = m decrypts; for example DES or AES."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Criptografía de clave pública",
+    "Descripcion corta": "La clave pública cifra y solo la privada descifra; no hay secreto compartido.",
+    "Ejemplo o formula": "m = K_B⁻(K_B⁺(m)).",
+    "Abbreviation": "-",
+    "Full name": "Public key cryptography",
+    "Brief description": "The public key encrypts and only the private key decrypts; no shared secret.",
+    "Example or formula": "m = K_B⁻(K_B⁺(m))."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Clave de sesión",
+    "Descripcion corta": "Clave simétrica temporal que se intercambia con RSA y luego cifra los datos.",
+    "Ejemplo o formula": "Alice y Bob usan RSA para intercambiar K_S y luego cifran los datos con AES usando K_S.",
+    "Abbreviation": "-",
+    "Full name": "Session key",
+    "Brief description": "Temporary symmetric key exchanged with RSA that then encrypts the data.",
+    "Example or formula": "Alice and Bob use RSA to exchange K_S and then encrypt data with AES using K_S."
+  },
+  {
+    "Siglas": "DES",
+    "Nombre completo": "Estándar de cifrado de datos",
+    "Descripcion corta": "Cifrado simétrico con clave de 56 bits y bloques de 64 bits.",
+    "Ejemplo o formula": "Clave de 56 bits → 2^56 claves; bloque de 64 bits.",
+    "Abbreviation": "DES",
+    "Full name": "Data Encryption Standard",
+    "Brief description": "Symmetric cipher with a 56-bit key and 64-bit blocks.",
+    "Example or formula": "56-bit key → 2^56 keys; 64-bit block."
+  },
+  {
+    "Siglas": "3DES",
+    "Nombre completo": "Triple DES",
+    "Descripcion corta": "Cifra tres veces con tres claves DES distintas para reforzar DES.",
+    "Ejemplo o formula": "Se aplica DES tres veces con tres claves distintas.",
+    "Abbreviation": "3DES",
+    "Full name": "Triple DES",
+    "Brief description": "Encrypts three times with three different DES keys to strengthen DES.",
+    "Example or formula": "DES is applied three times with three different keys."
+  },
+  {
+    "Siglas": "AES",
+    "Nombre completo": "Estándar de cifrado avanzado",
+    "Descripcion corta": "Reemplazó a DES en 2001: bloques de 128 bits y claves de 128, 192 o 256 bits.",
+    "Ejemplo o formula": "AES-128 tiene 2^(128−56) = 2^72 veces más claves que DES.",
+    "Abbreviation": "AES",
+    "Full name": "Advanced Encryption Standard",
+    "Brief description": "Replaced DES in 2001: 128-bit blocks and 128, 192 or 256-bit keys.",
+    "Example or formula": "AES-128 has 2^(128−56) = 2^72 times more keys than DES."
+  },
+  {
+    "Siglas": "NIST",
+    "Nombre completo": "Instituto Nacional de Estándares y Tecnología (EE. UU.)",
+    "Descripcion corta": "Organismo que establece estándares como DES y AES.",
+    "Ejemplo o formula": "El NIST publicó AES como estándar en noviembre de 2001.",
+    "Abbreviation": "NIST",
+    "Full name": "National Institute of Standards and Technology",
+    "Brief description": "US body that sets standards such as DES and AES.",
+    "Example or formula": "NIST published AES as a standard in November 2001."
+  },
+  {
+    "Siglas": "RSA",
+    "Nombre completo": "Rivest–Shamir–Adleman",
+    "Descripcion corta": "Algoritmo de clave pública basado en que factorizar n es difícil.",
+    "Ejemplo o formula": "p = 5, q = 7, e = 5 → n = 35, z = 24, d = 29; m = 12 → c = 17.",
+    "Abbreviation": "RSA",
+    "Full name": "Rivest–Shamir–Adleman",
+    "Brief description": "Public key algorithm based on the difficulty of factoring n.",
+    "Example or formula": "p = 5, q = 7, e = 5 → n = 35, z = 24, d = 29; m = 12 → c = 17."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Aritmética modular",
+    "Descripcion corta": "x mod n es el residuo de dividir x entre n.",
+    "Ejemplo o formula": "14² mod 10 = 6; 7^5 mod 13 = 11.",
+    "Abbreviation": "-",
+    "Full name": "Modular arithmetic",
+    "Brief description": "x mod n is the remainder of dividing x by n.",
+    "Example or formula": "14² mod 10 = 6; 7^5 mod 13 = 11."
+  },
+  {
+    "Siglas": "p, q, n, z, e, d",
+    "Nombre completo": "Parámetros de RSA",
+    "Descripcion corta": "n = p·q, z = (p−1)(q−1), e pública, d privada con e·d mod z = 1.",
+    "Ejemplo o formula": "n = p·q, z = (p−1)(q−1), e·d mod z = 1, c = m^e mod n, m = c^d mod n.",
+    "Abbreviation": "p, q, n, z, e, d",
+    "Full name": "RSA parameters",
+    "Brief description": "n = p·q, z = (p−1)(q−1), e public, d private with e·d mod z = 1.",
+    "Example or formula": "n = p·q, z = (p−1)(q−1), e·d mod z = 1, c = m^e mod n, m = c^d mod n."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Primos relativos (coprimos)",
+    "Descripcion corta": "Dos números sin factores comunes: su mcd es 1.",
+    "Ejemplo o formula": "mcd(3, 40) = 1 sirve como e; mcd(9, 72) = 9 no sirve.",
+    "Abbreviation": "-",
+    "Full name": "Relatively prime (coprime)",
+    "Brief description": "Two numbers with no common factors: their gcd is 1.",
+    "Example or formula": "gcd(3, 40) = 1 works as e; gcd(9, 72) = 9 does not."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Nonce",
+    "Descripcion corta": "Número que se usa una sola vez para evitar repeticiones.",
+    "Ejemplo o formula": "Bob manda R y Alice responde K_A-B(R).",
+    "Abbreviation": "-",
+    "Full name": "Nonce",
+    "Brief description": "Number used only once to prevent replays.",
+    "Example or formula": "Bob sends R and Alice replies K_A-B(R)."
+  },
+  {
+    "Siglas": "ap1.0 a ap5.0",
+    "Nombre completo": "Protocolos de autenticación 1.0 a 5.0",
+    "Descripcion corta": "Escalera de protocolos: cada versión corrige la falla de la anterior.",
+    "Ejemplo o formula": "ap2.0 cae por IP spoofing, ap3.0 por playback y ap5.0 por man-in-the-middle.",
+    "Abbreviation": "ap1.0 to ap5.0",
+    "Full name": "Authentication protocols 1.0 to 5.0",
+    "Brief description": "A ladder of protocols: each version fixes the flaw of the previous one.",
+    "Example or formula": "ap2.0 falls to IP spoofing, ap3.0 to playback and ap5.0 to man-in-the-middle."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Suplantación de IP (IP spoofing)",
+    "Descripcion corta": "Falsificar la dirección IP de origen; rompe ap2.0.",
+    "Ejemplo o formula": "Trudy envía un paquete con la IP de origen de Alice.",
+    "Abbreviation": "-",
+    "Full name": "IP spoofing",
+    "Brief description": "Forging the source IP address; breaks ap2.0.",
+    "Example or formula": "Trudy sends a packet with Alice's source IP."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Ataque de repetición (playback)",
+    "Descripcion corta": "Trudy graba un paquete y lo reenvía después; rompe ap3.0.",
+    "Ejemplo o formula": "Trudy graba la contraseña cifrada de Alice y la reenvía a Bob más tarde.",
+    "Abbreviation": "-",
+    "Full name": "Playback (replay) attack",
+    "Brief description": "Trudy records a packet and replays it later; breaks ap3.0.",
+    "Example or formula": "Trudy records Alice's encrypted password and resends it to Bob later."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Ataque de intermediario (man-in-the-middle)",
+    "Descripcion corta": "Trudy se hace pasar por Alice ante Bob y por Bob ante Alice; rompe ap5.0.",
+    "Ejemplo o formula": "Trudy le manda su propia clave pública a Bob haciéndose pasar por Alice.",
+    "Abbreviation": "-",
+    "Full name": "Man-in-the-middle attack",
+    "Brief description": "Trudy poses as Alice to Bob and as Bob to Alice; breaks ap5.0.",
+    "Example or formula": "Trudy sends her own public key to Bob pretending to be Alice."
+  },
+  {
+    "Siglas": "CA",
+    "Nombre completo": "Autoridad de certificación",
+    "Descripcion corta": "Une una clave pública a una identidad firmando un certificado.",
+    "Ejemplo o formula": "Certificado de Bob = K_CA⁻(K_B⁺, identidad de Bob).",
+    "Abbreviation": "CA",
+    "Full name": "Certification Authority",
+    "Brief description": "Binds a public key to an identity by signing a certificate.",
+    "Example or formula": "Bob's certificate = K_CA⁻(K_B⁺, Bob's identity)."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Certificado digital",
+    "Descripcion corta": "Identidad más clave pública, firmados con la clave privada de la CA.",
+    "Ejemplo o formula": "Alice aplica K_CA⁺ al certificado de Bob y obtiene K_B⁺.",
+    "Abbreviation": "-",
+    "Full name": "Digital certificate",
+    "Brief description": "Identity plus public key, signed with the CA's private key.",
+    "Example or formula": "Alice applies K_CA⁺ to Bob's certificate and gets K_B⁺."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Firma digital",
+    "Descripcion corta": "Resumen del mensaje cifrado con la clave privada del firmante.",
+    "Ejemplo o formula": "Bob manda m y K_B⁻(H(m)); Alice calcula H(m) y lo compara con K_B⁺(K_B⁻(H(m))).",
+    "Abbreviation": "-",
+    "Full name": "Digital signature",
+    "Brief description": "Message digest encrypted with the signer's private key.",
+    "Example or formula": "Bob sends m and K_B⁻(H(m)); Alice computes H(m) and compares it with K_B⁺(K_B⁻(H(m)))."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Función hash",
+    "Descripcion corta": "Función muchos a uno, de salida fija e imposible de invertir.",
+    "Ejemplo o formula": "Un mensaje de 1 MB y uno de 10 bytes dan un H(m) del mismo tamaño.",
+    "Abbreviation": "-",
+    "Full name": "Hash function",
+    "Brief description": "Many-to-one function with fixed-size output that is infeasible to invert.",
+    "Example or formula": "A 1 MB message and a 10-byte message give an H(m) of the same size."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Resumen del mensaje",
+    "Descripcion corta": "Huella de tamaño fijo H(m) que se obtiene con una función hash.",
+    "Ejemplo o formula": "H(m) con SHA-1 = 160 bits.",
+    "Abbreviation": "-",
+    "Full name": "Message digest",
+    "Brief description": "Fixed-size fingerprint H(m) produced by a hash function.",
+    "Example or formula": "H(m) with SHA-1 = 160 bits."
+  },
+  {
+    "Siglas": "MD5",
+    "Nombre completo": "Algoritmo de resumen de mensajes 5",
+    "Descripcion corta": "Función hash que produce un resumen de 128 bits.",
+    "Ejemplo o formula": "Resumen de 128 bits.",
+    "Abbreviation": "MD5",
+    "Full name": "Message-Digest algorithm 5",
+    "Brief description": "Hash function that produces a 128-bit digest.",
+    "Example or formula": "128-bit digest."
+  },
+  {
+    "Siglas": "SHA-1",
+    "Nombre completo": "Algoritmo de hash seguro 1",
+    "Descripcion corta": "Función hash que produce un resumen de 160 bits.",
+    "Ejemplo o formula": "Resumen de 160 bits.",
+    "Abbreviation": "SHA-1",
+    "Full name": "Secure Hash Algorithm 1",
+    "Brief description": "Hash function that produces a 160-bit digest.",
+    "Example or formula": "160-bit digest."
+  },
+  {
+    "Siglas": "HMAC",
+    "Nombre completo": "Código de autenticación de mensajes basado en hash",
+    "Descripcion corta": "Hash con clave: prueba que se conoce el secreto y que el mensaje no cambió.",
+    "Ejemplo o formula": "En WPA3 el móvil manda NonceM y HMAC(f(K_AS-M, NonceAS)).",
+    "Abbreviation": "HMAC",
+    "Full name": "Hash-based Message Authentication Code",
+    "Brief description": "Keyed hash: proves knowledge of the secret and that the message is unchanged.",
+    "Example or formula": "In WPA3 the mobile sends NonceM and HMAC(f(K_AS-M, NonceAS))."
+  },
+  {
+    "Siglas": "802.11",
+    "Nombre completo": "Estándar IEEE 802.11 (WiFi)",
+    "Descripcion corta": "Estándar de redes inalámbricas locales; tiene 4 fases de seguridad.",
+    "Ejemplo o formula": "4 fases: descubrir, autenticar y derivar clave, distribuir clave, comunicar (D-A-D-C).",
+    "Abbreviation": "802.11",
+    "Full name": "IEEE 802.11 standard (WiFi)",
+    "Brief description": "Wireless LAN standard; has 4 security phases.",
+    "Example or formula": "4 phases: discover, authenticate and derive key, distribute key, communicate (D-A-D-C)."
+  },
+  {
+    "Siglas": "AP",
+    "Nombre completo": "Punto de acceso",
+    "Descripcion corta": "Dispositivo al que se conecta el móvil en WiFi; deja pasar, no decide.",
+    "Ejemplo o formula": "En la fase 3 el AP recibe del AS la clave de sesión del móvil.",
+    "Abbreviation": "AP",
+    "Full name": "Access Point",
+    "Brief description": "Device the mobile connects to in WiFi; it lets traffic through but does not decide.",
+    "Example or formula": "In phase 3 the AP receives the mobile's session key from the AS."
+  },
+  {
+    "Siglas": "AS",
+    "Nombre completo": "Servidor de autenticación",
+    "Descripcion corta": "Decide si el móvil se autentica; comparte el secreto con él.",
+    "Ejemplo o formula": "En el handshake de WPA3, el AS genera NonceAS y lo manda al móvil.",
+    "Abbreviation": "AS",
+    "Full name": "Authentication Server",
+    "Brief description": "Decides whether the mobile is authenticated; shares the secret with it.",
+    "Example or formula": "In the WPA3 handshake, the AS generates NonceAS and sends it to the mobile."
+  },
+  {
+    "Siglas": "WPA3",
+    "Nombre completo": "Acceso protegido WiFi 3",
+    "Descripcion corta": "Seguridad WiFi cuyo handshake usa NonceAS, NonceM y HMAC.",
+    "Ejemplo o formula": "K_M-AP se deriva del secreto inicial K_AS-M, NonceAS y NonceM.",
+    "Abbreviation": "WPA3",
+    "Full name": "Wi-Fi Protected Access 3",
+    "Brief description": "WiFi security whose handshake uses NonceAS, NonceM and HMAC.",
+    "Example or formula": "K_M-AP is derived from the initial secret K_AS-M, NonceAS and NonceM."
+  },
+  {
+    "Siglas": "BS",
+    "Nombre completo": "Estación base",
+    "Descripcion corta": "Antena en el borde de la red celular que atiende a los móviles de su celda.",
+    "Ejemplo o formula": "En 4G LTE la estación base se llama eNode-B.",
+    "Abbreviation": "BS",
+    "Full name": "Base Station",
+    "Brief description": "Antenna at the edge of the cellular network serving the mobiles in its cell.",
+    "Example or formula": "In 4G LTE the base station is called eNode-B."
+  },
+  {
+    "Siglas": "LTE",
+    "Nombre completo": "Evolución a largo plazo (4G)",
+    "Descripcion corta": "Tecnología celular 4G, toda sobre IP.",
+    "Ejemplo o formula": "OFDM con ranuras de 0,5 ms sobre 12 frecuencias; túneles GTP-U dentro de UDP.",
+    "Abbreviation": "LTE",
+    "Full name": "Long Term Evolution (4G)",
+    "Brief description": "4G cellular technology, all IP.",
+    "Example or formula": "OFDM with 0.5 ms slots over 12 frequencies; GTP-U tunnels inside UDP."
+  },
+  {
+    "Siglas": "MME",
+    "Nombre completo": "Entidad de gestión de movilidad",
+    "Descripcion corta": "En la red visitada: autenticación, handover y paging del móvil.",
+    "Ejemplo o formula": "La MME compara res_M con xres_HSS para autenticar al móvil.",
+    "Abbreviation": "MME",
+    "Full name": "Mobility Management Entity",
+    "Brief description": "In the visited network: authentication, handover and paging of the mobile.",
+    "Example or formula": "The MME compares res_M with xres_HSS to authenticate the mobile."
+  },
+  {
+    "Siglas": "HSS",
+    "Nombre completo": "Servicio de abonados locales",
+    "Descripcion corta": "En la red hogar: guarda datos del móvil y es el autenticador final.",
+    "Ejemplo o formula": "El HSS calcula auth_token y xres_HSS usando K_HSS-M.",
+    "Abbreviation": "HSS",
+    "Full name": "Home Subscriber Service",
+    "Brief description": "In the home network: stores mobile data and is the final authenticator.",
+    "Example or formula": "The HSS computes auth_token and xres_HSS using K_HSS-M."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Attach (conexión inicial)",
+    "Descripcion corta": "Primer mensaje del móvil, con su IMSI, para registrarse en la red.",
+    "Ejemplo o formula": "AUTH_REQ (IMSI, VN info) viaja de la BS a la MME y al HSS.",
+    "Abbreviation": "-",
+    "Full name": "Attach",
+    "Brief description": "First message from the mobile, carrying its IMSI, to register on the network.",
+    "Example or formula": "AUTH_REQ (IMSI, VN info) travels from the BS to the MME and the HSS."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "auth_token",
+    "Descripcion corta": "Calculado por el HSS con K_HSS-M; permite al móvil autenticar a la red.",
+    "Ejemplo o formula": "Si el móvil valida el auth_token con K_HSS-M, la red queda autenticada.",
+    "Abbreviation": "-",
+    "Full name": "auth_token",
+    "Brief description": "Computed by the HSS with K_HSS-M; lets the mobile authenticate the network.",
+    "Example or formula": "If the mobile validates auth_token with K_HSS-M, the network is authenticated."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "xres_HSS y res_M",
+    "Descripcion corta": "Respuesta esperada (HSS) y respuesta del móvil; si coinciden, el móvil queda autenticado.",
+    "Ejemplo o formula": "Si res_M = xres_HSS, el móvil queda autenticado.",
+    "Abbreviation": "-",
+    "Full name": "xres_HSS and res_M",
+    "Brief description": "Expected response (HSS) and the mobile's response; if they match, the mobile is authenticated.",
+    "Example or formula": "If res_M = xres_HSS, the mobile is authenticated."
+  },
+  {
+    "Siglas": "IoT",
+    "Nombre completo": "Internet de las cosas",
+    "Descripcion corta": "Dispositivos conectados; en 5G no necesitan claves compartidas de antemano.",
+    "Ejemplo o formula": "Un sensor en 5G se autentica sin clave compartida de antemano.",
+    "Abbreviation": "IoT",
+    "Full name": "Internet of Things",
+    "Brief description": "Connected devices; in 5G they need no keys shared in advance.",
+    "Example or formula": "A 5G sensor authenticates without a key shared in advance."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Antena falsa (IMSI catcher)",
+    "Descripcion corta": "Estación base falsa que captura el IMSI; en 5G el IMSI va cifrado.",
+    "Ejemplo o formula": "4G: IMSI en claro a la estación base; 5G: IMSI cifrado con clave pública.",
+    "Abbreviation": "-",
+    "Full name": "Fake base station (IMSI catcher)",
+    "Brief description": "Rogue base station that captures the IMSI; in 5G the IMSI is encrypted.",
+    "Example or formula": "4G: IMSI in cleartext to the base station; 5G: IMSI encrypted with a public key."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "SIM swapping (cambio fraudulento de SIM)",
+    "Descripcion corta": "Engañar al operador para pasar tu número a una SIM del atacante.",
+    "Ejemplo o formula": "El atacante recibe tus SMS de verificación en su SIM.",
+    "Abbreviation": "-",
+    "Full name": "SIM swapping",
+    "Brief description": "Tricking the carrier into moving your number to the attacker's SIM.",
+    "Example or formula": "The attacker receives your verification SMS on his SIM."
+  },
+  {
+    "Siglas": "SS7",
+    "Nombre completo": "Sistema de señalización número 7",
+    "Descripcion corta": "Red de señalización de los operadores con debilidades conocidas (afecta al SMS).",
+    "Ejemplo o formula": "Un atacante con acceso a SS7 puede interceptar o redirigir SMS.",
+    "Abbreviation": "SS7",
+    "Full name": "Signaling System No. 7",
+    "Brief description": "Carrier signaling network with known weaknesses (affects SMS).",
+    "Example or formula": "An attacker with SS7 access can intercept or redirect SMS."
+  },
+  {
+    "Siglas": "AMPS",
+    "Nombre completo": "Servicio avanzado de telefonía móvil",
+    "Descripcion corta": "Sistema 1G analógico: 416 canales, 21 de control y 395 de voz.",
+    "Ejemplo o formula": "416 canales = 21 de control + 395 de voz; canales separados 30 kHz.",
+    "Abbreviation": "AMPS",
+    "Full name": "Advanced Mobile Phone Service",
+    "Brief description": "Analog 1G system: 416 channels, 21 control and 395 voice.",
+    "Example or formula": "416 channels = 21 control + 395 voice; channels 30 kHz apart."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Reuso de frecuencias",
+    "Descripcion corta": "Usar las mismas frecuencias en celdas lejanas para atender más usuarios.",
+    "Ejemplo o formula": "Dos celdas lejanas usan la misma frecuencia sin interferirse.",
+    "Abbreviation": "-",
+    "Full name": "Frequency reuse",
+    "Brief description": "Reusing the same frequencies in distant cells to serve more users.",
+    "Example or formula": "Two distant cells use the same frequency without interfering."
+  },
+  {
+    "Siglas": "TDMA",
+    "Nombre completo": "Acceso múltiple por división de tiempo",
+    "Descripcion corta": "Varios usuarios comparten un canal por turnos de tiempo (2G).",
+    "Ejemplo o formula": "Varios usuarios comparten un canal, cada uno en su turno de tiempo.",
+    "Abbreviation": "TDMA",
+    "Full name": "Time Division Multiple Access",
+    "Brief description": "Several users share a channel by taking turns in time (2G).",
+    "Example or formula": "Several users share one channel, each in its own time slot."
+  },
+  {
+    "Siglas": "GSM",
+    "Nombre completo": "Sistema global para comunicaciones móviles",
+    "Descripcion corta": "Sistema celular 2G, digital y cifrado.",
+    "Ejemplo o formula": "Cadena: MS – BTS – BSC – MSC – PSTN.",
+    "Abbreviation": "GSM",
+    "Full name": "Global System for Mobile Communications",
+    "Brief description": "2G cellular system, digital and encrypted.",
+    "Example or formula": "Chain: MS – BTS – BSC – MSC – PSTN."
+  },
+  {
+    "Siglas": "MS",
+    "Nombre completo": "Estación móvil",
+    "Descripcion corta": "El móvil completo: ME más SIM.",
+    "Ejemplo o formula": "MS = ME + SIM.",
+    "Abbreviation": "MS",
+    "Full name": "Mobile Station",
+    "Brief description": "The complete mobile: ME plus SIM.",
+    "Example or formula": "MS = ME + SIM."
+  },
+  {
+    "Siglas": "ME",
+    "Nombre completo": "Equipo móvil",
+    "Descripcion corta": "El teléfono físico; se identifica con el IMEI.",
+    "Ejemplo o formula": "El IMEI del teléfono se ve marcando *#06#.",
+    "Abbreviation": "ME",
+    "Full name": "Mobile Equipment",
+    "Brief description": "The physical phone; identified by the IMEI.",
+    "Example or formula": "The phone's IMEI is shown by dialing *#06#."
+  },
+  {
+    "Siglas": "SIM",
+    "Nombre completo": "Módulo de identidad del suscriptor",
+    "Descripcion corta": "Tarjeta con el IMSI y los parámetros de seguridad; es la que hace roaming.",
+    "Ejemplo o formula": "Pasas tu SIM a otro teléfono y conservas tu número (el IMSI viaja contigo).",
+    "Abbreviation": "SIM",
+    "Full name": "Subscriber Identity Module",
+    "Brief description": "Card holding the IMSI and security parameters; it is what roams.",
+    "Example or formula": "Move your SIM to another phone and keep your number (the IMSI goes with you)."
+  },
+  {
+    "Siglas": "IMEI",
+    "Nombre completo": "Identidad internacional de equipo móvil",
+    "Descripcion corta": "Identifica el aparato (se ve con *#06#); se usa en el EIR.",
+    "Ejemplo o formula": "Un teléfono robado puede quedar en la lista negra del EIR por su IMEI.",
+    "Abbreviation": "IMEI",
+    "Full name": "International Mobile Equipment Identity",
+    "Brief description": "Identifies the device (shown with *#06#); used in the EIR.",
+    "Example or formula": "A stolen phone can be placed on the EIR black list by its IMEI."
+  },
+  {
+    "Siglas": "IMSI",
+    "Nombre completo": "Identidad internacional de suscriptor móvil",
+    "Descripcion corta": "Identifica al suscriptor y su red hogar; se guarda en la SIM.",
+    "Ejemplo o formula": "El IMSI en la SIM identifica al suscriptor y su red hogar.",
+    "Abbreviation": "IMSI",
+    "Full name": "International Mobile Subscriber Identity",
+    "Brief description": "Identifies the subscriber and its home network; stored in the SIM.",
+    "Example or formula": "The IMSI in the SIM identifies the subscriber and its home network."
+  },
+  {
+    "Siglas": "BSS",
+    "Nombre completo": "Subsistema de estaciones base",
+    "Descripcion corta": "Conjunto de BTS más un BSC.",
+    "Ejemplo o formula": "BSS = varias BTS + un BSC.",
+    "Abbreviation": "BSS",
+    "Full name": "Base Station Subsystem",
+    "Brief description": "A set of BTSs plus one BSC.",
+    "Example or formula": "BSS = several BTSs + one BSC."
+  },
+  {
+    "Siglas": "BTS",
+    "Nombre completo": "Estación base transceptora",
+    "Descripcion corta": "Antena y transceptor de una celda; enlaza con el BSC.",
+    "Ejemplo o formula": "Una BTS por cada celda.",
+    "Abbreviation": "BTS",
+    "Full name": "Base Transceiver Station",
+    "Brief description": "Antenna and transceiver of one cell; links to the BSC.",
+    "Example or formula": "One BTS per cell."
+  },
+  {
+    "Siglas": "BSC",
+    "Nombre completo": "Controlador de estaciones base",
+    "Descripcion corta": "Reserva frecuencias, hace handoff dentro del BSS y controla el paging.",
+    "Ejemplo o formula": "Handoff entre dos BTS del mismo BSC lo hace el BSC.",
+    "Abbreviation": "BSC",
+    "Full name": "Base Station Controller",
+    "Brief description": "Reserves frequencies, handles handoff inside the BSS and controls paging.",
+    "Example or formula": "Handoff between two BTSs of the same BSC is done by the BSC."
+  },
+  {
+    "Siglas": "NS",
+    "Nombre completo": "Subsistema de red",
+    "Descripcion corta": "MSC y bases de datos; enlaza la red celular con la PSTN.",
+    "Ejemplo o formula": "NS = MSC + HLR + VLR + AuC + EIR.",
+    "Abbreviation": "NS",
+    "Full name": "Network Subsystem",
+    "Brief description": "MSC and databases; links the cellular network to the PSTN.",
+    "Example or formula": "NS = MSC + HLR + VLR + AuC + EIR."
+  },
+  {
+    "Siglas": "MSC",
+    "Nombre completo": "Centro de conmutación móvil",
+    "Descripcion corta": "Elemento central: autentica, hace handoff entre BSS y da roaming.",
+    "Ejemplo o formula": "Handoff entre BSS distintos lo hace el MSC.",
+    "Abbreviation": "MSC",
+    "Full name": "Mobile Switching Center",
+    "Brief description": "Central element: authenticates, handles handoff between BSSs and enables roaming.",
+    "Example or formula": "Handoff between different BSSs is done by the MSC."
+  },
+  {
+    "Siglas": "HLR",
+    "Nombre completo": "Registro de ubicación local",
+    "Descripcion corta": "Datos de sus suscriptores y la ubicación actual de todos ellos.",
+    "Ejemplo o formula": "Pregunta que responde: ¿dónde está ahora el suscriptor X?",
+    "Abbreviation": "HLR",
+    "Full name": "Home Location Register",
+    "Brief description": "Data on its own subscribers and the current location of all of them.",
+    "Example or formula": "Question it answers: where is subscriber X right now?"
+  },
+  {
+    "Siglas": "VLR",
+    "Nombre completo": "Registro de ubicación de visitantes",
+    "Descripcion corta": "Suscriptores que están físicamente en la región, para el control de llamadas.",
+    "Ejemplo o formula": "Lista de los suscriptores que están ahora en la región.",
+    "Abbreviation": "VLR",
+    "Full name": "Visitor Location Register",
+    "Brief description": "Subscribers currently in the region, used for call control.",
+    "Example or formula": "List of subscribers currently in the region."
+  },
+  {
+    "Siglas": "AuC",
+    "Nombre completo": "Centro de autenticación",
+    "Descripcion corta": "Base de datos para autenticar; guarda las claves de cifrado.",
+    "Ejemplo o formula": "Guarda las claves que se usan para autenticar a la SIM.",
+    "Abbreviation": "AuC",
+    "Full name": "Authentication Center",
+    "Brief description": "Database for authentication; holds the encryption keys.",
+    "Example or formula": "Holds the keys used to authenticate the SIM."
+  },
+  {
+    "Siglas": "EIR",
+    "Nombre completo": "Registro de identidad de equipos",
+    "Descripcion corta": "IMEI de equipos registrados, en lista blanca, gris o negra (aprobado o robado).",
+    "Ejemplo o formula": "IMEI robado → lista negra; IMEI aprobado → lista blanca.",
+    "Abbreviation": "EIR",
+    "Full name": "Equipment Identity Register",
+    "Brief description": "IMEIs of registered equipment, on white, gray or black lists (approved or stolen).",
+    "Example or formula": "Stolen IMEI → black list; approved IMEI → white list."
+  },
+  {
+    "Siglas": "PSTN",
+    "Nombre completo": "Red telefónica pública conmutada",
+    "Descripcion corta": "La red telefónica tradicional a la que se conecta el MSC.",
+    "Ejemplo o formula": "Llamada de un móvil a un teléfono fijo: BSC → MSC → PSTN.",
+    "Abbreviation": "PSTN",
+    "Full name": "Public Switched Telephone Network",
+    "Brief description": "The traditional telephone network the MSC connects to.",
+    "Example or formula": "Call from a mobile to a landline: BSC → MSC → PSTN."
+  },
+  {
+    "Siglas": "Um, Abis, A",
+    "Nombre completo": "Interfaces de GSM",
+    "Descripcion corta": "Um: móvil–BTS (aire); Abis: BTS–BSC; A: BSC–MSC.",
+    "Ejemplo o formula": "Móvil –Um– BTS –Abis– BSC –A– MSC.",
+    "Abbreviation": "Um, Abis, A",
+    "Full name": "GSM interfaces",
+    "Brief description": "Um: mobile–BTS (air); Abis: BTS–BSC; A: BSC–MSC.",
+    "Example or formula": "Mobile –Um– BTS –Abis– BSC –A– MSC."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Handoff (traspaso)",
+    "Descripcion corta": "Cambio del móvil de una celda a otra sin cortar la comunicación.",
+    "Ejemplo o formula": "Mismo BSC: lo hace el BSC. BSS distintos: lo hace el MSC.",
+    "Abbreviation": "-",
+    "Full name": "Handoff",
+    "Brief description": "Moving a mobile from one cell to another without dropping the connection.",
+    "Example or formula": "Same BSC: done by the BSC. Different BSSs: done by the MSC."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Roaming (itinerancia)",
+    "Descripcion corta": "Usar la red de otro operador al viajar, con la SIM del operador hogar.",
+    "Ejemplo o formula": "Usar en otro país la SIM de tu operador de origen.",
+    "Abbreviation": "-",
+    "Full name": "Roaming",
+    "Brief description": "Using another carrier's network while traveling, with the home carrier's SIM.",
+    "Example or formula": "Using your home carrier's SIM in another country."
+  },
+  {
+    "Siglas": "-",
+    "Nombre completo": "Paging (búsqueda del móvil)",
+    "Descripcion corta": "Mensaje para localizar a un móvil dentro de un área.",
+    "Ejemplo o formula": "Llamada entrante: el BSC busca al móvil en su área.",
+    "Abbreviation": "-",
+    "Full name": "Paging",
+    "Brief description": "Message used to locate a mobile within an area.",
+    "Example or formula": "Incoming call: the BSC looks for the mobile in its area."
+  }
+]
